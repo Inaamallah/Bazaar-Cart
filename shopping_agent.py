@@ -74,7 +74,7 @@ def _search_products(query: str, limit: int = 10) -> list[dict[str, Any]]:
     tokens = [
         token
         for token in re.findall(r"[a-z0-9]+", query_lower)
-        if token not in STOP_WORDS and not token.isdigit()
+        if token not in STOP_WORDS and not token.isdigit() and len(token) > 1
     ]
     max_price = _price_ceiling(query)
 
